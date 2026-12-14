@@ -25,6 +25,8 @@ bun run build
 
 The build uses Nitro's Vercel preset and produces the server deployment output expected by Vercel. Keep the Vercel output directory on automatic detection; this app is server-rendered and must not be deployed as a static `dist` directory.
 
+Lovable uses `bun run build:dev`. Development-mode builds use Nitro's Cloudflare Pages preset, which writes static assets and the server-rendering worker to `dist/`. This is a server-enabled deployment bundle, not a static-only export; production Vercel builds remain unchanged.
+
 ## Checks
 
 ```sh

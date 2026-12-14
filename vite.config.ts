@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vite";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -16,9 +16,10 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "server" },
     }),
-    nitro({ preset: "vercel" }),
+    // Lovable uses build:dev and deploys dist/; production stays on Vercel.
+    nitro({ preset: mode === "development" ? "cloudflare-pages" : "vercel" }),
     react(),
     tailwindcss(),
     tsconfigPaths(),
   ],
-});
+}));
