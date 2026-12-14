@@ -1,10 +1,12 @@
 import { l } from "@/lib/i18n";
 import type { Evidence } from "@/content/evidence";
-import bookCover from "@/assets/omega-book-cover.jpg.asset.json";
 import bookShare from "@/assets/omega-book-share.jpg.asset.json";
 
 export const book = {
-  title: l("OMEGA: The Architecture of a New Civilization", "OMEGA: The Architecture of a New Civilization"),
+  title: l(
+    "OMEGA: The Architecture of a New Civilization",
+    "OMEGA: The Architecture of a New Civilization",
+  ),
   author: l("Amine Radi", "Amine Radi"),
   description: l(
     "Designing network institutions beyond the nation-state. A rigorous look at decentralized, polycentric coordination for governments, corporations, universities and open-source communities.",
@@ -23,7 +25,7 @@ export const book = {
   evidence: "published" satisfies Evidence,
 };
 
-export const bookCoverUrl = bookCover.url;
+export const bookCoverUrl = "/images/omega-book-cover.jpg";
 export const bookShareUrl = `https://omega-orbit-echo.lovable.app${bookShare.url}`;
 
 export const bookStructuredData = {
@@ -34,7 +36,17 @@ export const bookStructuredData = {
   description: book.description.en,
   image: bookShareUrl,
   workExample: [
-    { "@type": "Book", name: book.title.en, bookFormat: "https://schema.org/Paperback", url: book.paperbackUrl },
-    { "@type": "Book", name: book.title.en, bookFormat: "https://schema.org/EBook", url: book.kindleUrl },
+    {
+      "@type": "Book",
+      name: book.title.en,
+      bookFormat: "https://schema.org/Paperback",
+      url: book.paperbackUrl,
+    },
+    {
+      "@type": "Book",
+      name: book.title.en,
+      bookFormat: "https://schema.org/EBook",
+      url: book.kindleUrl,
+    },
   ],
 };
