@@ -1,4 +1,11 @@
 # OMEGA build roadmap
+## Book section (Dec 2026 — current request only)
+- [x] Add bilingual homepage Book section below the introduction, with safe Amazon edition links
+- [x] Add Book scroll link to desktop and mobile navigation
+- [x] Add book Open Graph text and Book JSON-LD for both editions
+- [x] Add author's uploaded OMEGA_ebook_cover_1707x2560.jpg and its Open Graph image
+- [x] Verify book navigation, purchases, metadata and mobile layout (1440px, 890px, 390px; EN/DE)
+
 - [x] Visual system + navigation (EN/DE)
 - [x] Home (preserve original hero + Ω network)
 - [x] Vision + five domain pages

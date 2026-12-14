@@ -29,6 +29,7 @@ export const Route = createFileRoute("/wissen/")({
           "Long-form research projects, sources and institutional analysis in English and German.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: WissenIndex,

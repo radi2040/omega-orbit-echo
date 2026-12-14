@@ -13,7 +13,10 @@ export type NavItem = {
     | "/founder"
     | "/glossary";
   label: L;
+  hash?: string;
 };
+
+export const bookNavigation: NavItem = { to: "/", hash: "book", label: l("Book", "Buch") };
 
 export const navigation: NavItem[] = [
   { to: "/", label: l("Home", "Start") },

@@ -2,9 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, ChevronRight, CircleDot, FlaskConical, Library, Map, Network, Sparkles } from "lucide-react";
 
 import { DomainCard } from "@/components/site/DomainCard";
+import { BookSection } from "@/components/site/BookSection";
 import { NetworkGlyph } from "@/components/site/NetworkGlyph";
 import { Eyebrow, EvidenceLegend, SectionHeading } from "@/components/site/primitives";
 import { domains } from "@/content/domains";
+import { book, bookShareUrl, bookStructuredData } from "@/content/book";
 import { research } from "@/content/research";
 import { l, useT } from "@/lib/i18n";
 
@@ -17,14 +19,17 @@ export const Route = createFileRoute("/")({
         content:
           "An interactive research platform on how governance, blockchain, distributed computing, renewable energy and AI could enable more resilient human coordination.",
       },
-      { property: "og:title", content: "OMEGA — Infrastructure for a Decentralized Civilization" },
+      { property: "og:title", content: book.title.en },
       {
         property: "og:description",
-        content: "A research vision exploring governance, digital infrastructure, energy systems and artificial intelligence.",
+        content: book.description.en,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: bookShareUrl },
+      { name: "twitter:image", content: bookShareUrl },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(bookStructuredData) }],
   }),
   component: Home,
 });
@@ -151,6 +156,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <BookSection />
 
       <section className="container-omega py-20">
         <div className="panel relative overflow-hidden px-6 py-14 md:px-16 md:py-20">

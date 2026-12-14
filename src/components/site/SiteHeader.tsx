@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { alternatePath } from "@/content/rd/paths";
-import { navigation, ui, type NavItem } from "@/content/ui";
+import { bookNavigation, navigation, ui, type NavItem } from "@/content/ui";
 import { useLang, useT, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +94,7 @@ export function Brand({ small = false }: { small?: boolean }) {
 function NavLink({ item, className, onClick }: { item: NavItem; className: string; onClick?: () => void }) {
   const t = useT();
   return (
-    <Link to={item.to} onClick={onClick} activeOptions={{ exact: item.to === "/" }} className={className}>
+    <Link to={item.to} {...(item.hash ? { hash: item.hash } : {})} onClick={onClick} activeOptions={{ exact: item.to === "/", includeHash: Boolean(item.hash) }} className={className}>
       {t(item.label)}
     </Link>
   );
@@ -117,9 +117,9 @@ export function SiteHeader() {
           <Brand />
         </Link>
 
-        <nav aria-label={t(ui.mainNav)} className="hidden items-center gap-[clamp(12px,1.6vw,26px)] lg:flex">
-          {navigation.slice(1).map((item) => (
-            <NavLink key={item.to} item={item} className="nav-link" />
+        <nav aria-label={t(ui.mainNav)} className="hidden items-center gap-3 xl:flex 2xl:gap-5">
+          {[bookNavigation, ...navigation.slice(1)].map((item) => (
+            <NavLink key={`${item.to}-${item.hash ?? ""}`} item={item} className="nav-link" />
           ))}
         </nav>
 
@@ -127,7 +127,7 @@ export function SiteHeader() {
           <LanguageToggle />
           <button
             type="button"
-            className="rounded-md p-1.5 text-foreground lg:hidden"
+            className="rounded-md p-1.5 text-foreground xl:hidden"
             aria-label={open ? t(ui.closeMenu) : t(ui.openMenu)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -139,10 +139,10 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label={t(ui.mainNav)} className="glass mt-2 flex flex-col rounded-2xl p-2 lg:hidden">
-          {navigation.map((item) => (
+        <nav id="mobile-nav" aria-label={t(ui.mainNav)} className="glass mt-2 flex flex-col rounded-2xl p-2 xl:hidden">
+          {[navigation[0], bookNavigation, ...navigation.slice(1)].filter((item): item is NavItem => Boolean(item)).map((item) => (
             <NavLink
-              key={item.to}
+              key={`${item.to}-${item.hash ?? ""}`}
               item={item}
               onClick={close}
               className="rounded-lg px-3.5 py-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:text-primary"

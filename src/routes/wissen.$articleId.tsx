@@ -39,6 +39,7 @@ export const Route = createFileRoute("/wissen/$articleId")({
         { property: "og:description", content: description },
         { property: "og:type", content: article ? "article" : "website" },
         { property: "og:locale", content: lang === "de" ? "de_DE" : "en_US" },
+        { name: "twitter:card", content: "summary_large_image" },
         ...(!article ? [{ name: "robots", content: "noindex, follow" }] : []),
       ],
     };
