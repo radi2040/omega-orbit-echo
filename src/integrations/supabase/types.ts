@@ -35,7 +35,7 @@ export type Database = {
           id: string
           pub_type: string
           published_at: string | null
-          refs: Json
+          refs: NonNullable<Json>
           related_entries: string[]
           slug: string
           status: Database["public"]["Enums"]["publication_status"]
@@ -46,6 +46,7 @@ export type Database = {
           title_en: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           abstract_de?: string
           abstract_en?: string
@@ -66,7 +67,7 @@ export type Database = {
           id?: string
           pub_type?: string
           published_at?: string | null
-          refs?: Json
+          refs?: NonNullable<Json>
           related_entries?: string[]
           slug: string
           status?: Database["public"]["Enums"]["publication_status"]
@@ -97,7 +98,7 @@ export type Database = {
           id?: string
           pub_type?: string
           published_at?: string | null
-          refs?: Json
+          refs?: NonNullable<Json>
           related_entries?: string[]
           slug?: string
           status?: Database["public"]["Enums"]["publication_status"]
@@ -116,6 +117,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
